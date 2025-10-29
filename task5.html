@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Learning Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      background: url("https://img.freepik.com/free-photo/education-learning-concept-with-opening-book-textbook-old-library_1150-5920.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header, footer {
+      background: rgba(0,0,0,0.7);
+      padding: 15px;
+    }
+    header h1, footer p {
+      margin: 0;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(0, 50, 80, 0.8);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+    }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      padding: 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2a9d8f, #264653);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      margin-bottom: 15px;
+    }
+    .active { display: block; }
+
+    button {
+      padding: 12px 20px;
+      margin: 6px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .quiz-btn { background: #e76f51; color: #fff; }
+    .quiz-btn:hover { background: #f4a261; }
+
+    .next-btn {
+      background: #0077b6; color: #fff;
+    }
+    .next-btn:hover { background: #0096c7; }
+
+    #joke-box {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3a0ca3, #7209b7);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    #joke {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+
+    .score {
+      font-size: 22px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ffdd57;
+      white-space: pre-line;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📘 Smart Learning Hub</h1>
+  </header>
+
+  <div class="container">
+    <!-- QUIZ SECTION -->
+    <h2>🎯 Quiz Time</h2>
+    <div class="carousel" id="quizCarousel">
+      <div class="slide active">
+        <h3>1. What does HTML stand for?</h3>
+        <button class="quiz-btn" onclick="checkAnswer(0,0,this)">Hyper Text Preprocessor</button>
+        <button class="quiz-btn" onclick="checkAnswer(0,1,this)">Hyper Text Markup Language</button>
+        <button class="quiz-btn" onclick="checkAnswer(0,2,this)">Hyper Tool Multi Language</button>
+        <button class="quiz-btn" onclick="checkAnswer(0,3,this)">Hyperlinks and Text Markup Language</button>
+      </div>
+
+      <div class="slide">
+        <h3>2. Which language is used for styling web pages?</h3>
+        <button class="quiz-btn" onclick="checkAnswer(1,0,this)">HTML</button>
+        <button class="quiz-btn" onclick="checkAnswer(1,1,this)">CSS</button>
+        <button class="quiz-btn" onclick="checkAnswer(1,2,this)">JQuery</button>
+        <button class="quiz-btn" onclick="checkAnswer(1,3,this)">XML</button>
+      </div>
+
+      <div class="slide">
+        <h3>3. Which is not a JavaScript Framework?</h3>
+        <button class="quiz-btn" onclick="checkAnswer(2,0,this)">Python Script</button>
+        <button class="quiz-btn" onclick="checkAnswer(2,1,this)">JQuery</button>
+        <button class="quiz-btn" onclick="checkAnswer(2,2,this)">Django</button>
+        <button class="quiz-btn" onclick="checkAnswer(2,3,this)">NodeJS</button>
+      </div>
+
+      <div class="slide">
+        <h3>4. Which HTML attribute is used to define inline styles?</h3>
+        <button class="quiz-btn" onclick="checkAnswer(3,0,this)">class</button>
+        <button class="quiz-btn" onclick="checkAnswer(3,1,this)">font</button>
+        <button class="quiz-btn" onclick="checkAnswer(3,2,this)">styles</button>
+        <button class="quiz-btn" onclick="checkAnswer(3,3,this)">style</button>
+      </div>
+
+      <div class="slide">
+        <h3>5. Which is used to connect database in PHP?</h3>
+        <button class="quiz-btn" onclick="checkAnswer(4,0,this)">mysqli_connect</button>
+        <button class="quiz-btn" onclick="checkAnswer(4,1,this)">mysql_connect</button>
+        <button class="quiz-btn" onclick="checkAnswer(4,2,this)">connect_db</button>
+        <button class="quiz-btn" onclick="checkAnswer(4,3,this)">db_connect</button>
+      </div>
+    </div>
+
+    <button class="next-btn" onclick="nextSlide()">Next</button>
+    <p id="final-score" class="score"></p>
+    <p id="review" class="score"></p>
+
+    <!-- JOKE SECTION -->
+    <div id="joke-box">
+      <h2>😂 Random Joke</h2>
+      <button onclick="getJoke()" class="next-btn">Get a Joke</button>
+      <p id="joke"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>📖 Designed for Interactive Learning | Smart Hub 2025</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      {q:"HTML", a:1, options:["Hyper Text Preprocessor","Hyper Text Markup Language","Hyper Tool Multi Language","Hyperlinks and Text Markup Language"]},
+      {q:"CSS", a:1, options:["HTML","CSS","JQuery","XML"]},
+      {q:"JS Framework", a:2, options:["Python Script","JQuery","Django","NodeJS"]},
+      {q:"Inline styles", a:3, options:["class","font","styles","style"]},
+      {q:"PHP DB Connect", a:0, options:["mysqli_connect","mysql_connect","connect_db","db_connect"]}
+    ];
+
+    let idx=0, score=0;
+    const userAnswers=[];
+
+    function show(i){
+      const slides=document.querySelectorAll(".slide");
+      slides.forEach((s,j)=>s.classList.remove("active"));
+      slides[i].classList.add("active");
+    }
+
+    function checkAnswer(qi, selected, btn){
+      const correct=quizData[qi].a;
+      userAnswers[qi]=selected;
+      if(selected===correct){ score++; btn.style.background="#2a9d8f"; }
+      else { btn.style.background="#e63946"; }
+      btn.style.color="#fff";
+      btn.parentNode.querySelectorAll("button").forEach(b=>b.disabled=true);
+    }
+
+    function nextSlide(){
+      if(idx<quizData.length-1){
+        idx++; show(idx);
+      } else {
+        document.getElementById("final-score").textContent=
+          `🎉 Quiz Completed! Score: ${score} / ${quizData.length}`;
+
+        let reviewText="📋 Review:\n";
+        quizData.forEach((q,i)=>{
+          if(userAnswers[i]!==q.a){
+            reviewText+=`❌ Q${i+1}: ${q.q}\n   Your Answer: ${q.options[userAnswers[i]] || "Not Attempted"}\n   ✅ Correct: ${q.options[q.a]}\n\n`;
+          }
+        });
+        if(reviewText==="📋 Review:\n"){ reviewText+="All answers correct! 🎯"; }
+        document.getElementById("review").textContent=reviewText;
+      }
+    }
+
+    async function getJoke(){
+      const res=await fetch("https://official-joke-api.appspot.com/random_joke");
+      const data=await res.json();
+      document.getElementById("joke").textContent=`${data.setup} 😂 ${data.punchline}`;
+    }
+  </script>
+</body>
+</html>
